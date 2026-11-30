@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "EDD_ListaEnlazada_DianaGarcia/1.0.0": {
+        "runtime": {
+          "EDD_ListaEnlazada_DianaGarcia.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "EDD_ListaEnlazada_DianaGarcia/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}
