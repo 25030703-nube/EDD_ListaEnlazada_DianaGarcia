@@ -1,0 +1,300 @@
+using System;
+using System.Diagnostics;
+using System.Text;
+
+namespace EDD_ListaEnlazada
+{
+    public class MiListaEnlazada
+    {
+        private Nodo _inicio;
+        private Nodo _fin;
+        private int _cantidad;
+
+        public MiListaEnlazada()
+        {
+            _inicio = null;
+            _fin = null;
+            _cantidad = 0;
+        }
+
+        public bool EstaVacia
+        {
+            get { return _inicio == null; }
+        }
+
+        public int Cantidad
+        {
+            get { return _cantidad; }
+        }
+
+        // Utilidad para formatear el tiempo de ejecución en min, seg, ms y ns
+        public static string FormatearTiempo(Stopwatch sw)
+        {
+            TimeSpan ts = sw.Elapsed;
+            long nanosegundosTotales = (long)(sw.Elapsed.TotalMilliseconds * 1_000_000);
+            long nanosegundosRestantes = nanosegundosTotales % 1_000_000;
+
+            return $"{ts.Minutes} min, {ts.Seconds} seg, {ts.Milliseconds} ms, {nanosegundosRestantes} ns";
+        }
+
+        // 1. Agregar() - Inserta un elemento al final de la lista
+        public bool Agregar(int valor)
+        {
+            Nodo nuevo = new Nodo(valor);
+
+            if (EstaVacia)
+            {
+                _inicio = nuevo;
+                _fin = nuevo;
+            }
+            else
+            {
+                _fin.Siguiente = nuevo;
+                _fin = nuevo;
+            }
+
+            _cantidad++;
+            return true;
+        }
+
+        // 2. Insertar() - Inserta un elemento en una posición específica
+        public bool Insertar(int posicion, int valor)
+        {
+            if (posicion < 0 || posicion > _cantidad)
+            {
+                return false;
+            }
+
+            if (posicion == _cantidad)
+            {
+                return Agregar(valor);
+            }
+
+            Nodo nuevo = new Nodo(valor);
+
+            if (posicion == 0)
+            {
+                nuevo.Siguiente = _inicio;
+                _inicio = nuevo;
+            }
+            else
+            {
+                Nodo actual = _inicio;
+                for (int i = 0; i < posicion - 1; i++)
+                {
+                    actual = actual.Siguiente;
+                }
+                nuevo.Siguiente = actual.Siguiente;
+                actual.Siguiente = nuevo;
+            }
+
+            _cantidad++;
+            return true;
+        }
+
+        // 3a. Eliminar() por posición
+        public bool Eliminar(int posicion)
+        {
+            if (EstaVacia || posicion < 0 || posicion >= _cantidad)
+            {
+                return false;
+            }
+
+            if (posicion == 0)
+            {
+                _inicio = _inicio.Siguiente;
+                if (_inicio == null)
+                {
+                    _fin = null;
+                }
+            }
+            else
+            {
+                Nodo actual = _inicio;
+                for (int i = 0; i < posicion - 1; i++)
+                {
+                    actual = actual.Siguiente;
+                }
+                actual.Siguiente = actual.Siguiente.Siguiente;
+                if (actual.Siguiente == null)
+                {
+                    _fin = actual;
+                }
+            }
+
+            _cantidad--;
+            return true;
+        }
+
+        // 3b. EliminarPorValor() - Elimina la primera aparición del valor indicado
+        public bool EliminarPorValor(int valor)
+        {
+            if (EstaVacia)
+            {
+                return false;
+            }
+
+            if (_inicio.Dato == valor)
+            {
+                _inicio = _inicio.Siguiente;
+                if (_inicio == null)
+                {
+                    _fin = null;
+                }
+                _cantidad--;
+                return true;
+            }
+
+            Nodo actual = _inicio;
+            while (actual.Siguiente != null && actual.Siguiente.Dato != valor)
+            {
+                actual = actual.Siguiente;
+            }
+
+            if (actual.Siguiente != null)
+            {
+                actual.Siguiente = actual.Siguiente.Siguiente;
+                if (actual.Siguiente == null)
+                {
+                    _fin = actual;
+                }
+                _cantidad--;
+                return true;
+            }
+
+            return false;
+        }
+
+        // 4. Cambiar() - Modifica el valor almacenado en una posición determinada
+        public bool Cambiar(int posicion, int nuevoValor)
+        {
+            if (EstaVacia || posicion < 0 || posicion >= _cantidad)
+            {
+                return false;
+            }
+
+            Nodo actual = _inicio;
+            for (int i = 0; i < posicion; i++)
+            {
+                actual = actual.Siguiente;
+            }
+
+            actual.Dato = nuevoValor;
+            return true;
+        }
+
+        // 5. Llenar() - Genera automáticamente valores aleatorios
+        public void Llenar(int cantidadElementos, int minimo = 1, int maximo = 1000000)
+        {
+            Random random = new Random();
+            for (int i = 0; i < cantidadElementos; i++)
+            {
+                Agregar(random.Next(minimo, maximo + 1));
+            }
+        }
+
+        public void Limpiar()
+        {
+            _inicio = null;
+            _fin = null;
+            _cantidad = 0;
+        }
+
+        // 6. ToString() - Muestra el contenido completo de la lista (optimizado para grandes volúmenes)
+        public override string ToString()
+        {
+            if (EstaVacia)
+            {
+                return "La lista está vacía.";
+            }
+
+            StringBuilder resultado = new StringBuilder();
+            Nodo actual = _inicio;
+            int limiteMostrar = 100;
+            int i = 0;
+
+            while (actual != null && i < limiteMostrar)
+            {
+                resultado.Append(actual.Dato);
+                if (actual.Siguiente != null && i < limiteMostrar - 1)
+                {
+                    resultado.Append(" -> ");
+                }
+                actual = actual.Siguiente;
+                i++;
+            }
+
+            if (_cantidad > limiteMostrar)
+            {
+                resultado.Append($" ... [+{_cantidad - limiteMostrar} elementos más. Total: {_cantidad}]");
+            }
+
+            return resultado.ToString();
+        }
+
+        // ==========================================
+        // MÉTODOS DE ANÁLISIS NUMÉRICO
+        // ==========================================
+
+        // Determina si un número entero es par
+        public bool EsPar(int numero)
+        {
+            return numero % 2 == 0;
+        }
+
+        // Determina si un número entero es primo (optimizado hasta raíz cuadrada)
+        public bool EsPrimo(int numero)
+        {
+            if (numero <= 1) return false;
+            if (numero == 2) return true;
+            if (numero % 2 == 0) return false;
+
+            int limite = (int)Math.Sqrt(numero);
+            for (int i = 3; i <= limite; i += 2)
+            {
+                if (numero % i == 0)
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        // Devuelve una nueva MiListaEnlazada con todos los números pares encontrados
+        public MiListaEnlazada ObtenerPares()
+        {
+            MiListaEnlazada listaPares = new MiListaEnlazada();
+            Nodo actual = _inicio;
+
+            while (actual != null)
+            {
+                if (EsPar(actual.Dato))
+                {
+                    listaPares.Agregar(actual.Dato);
+                }
+                actual = actual.Siguiente;
+            }
+
+            return listaPares;
+        }
+
+        // Devuelve una nueva MiListaEnlazada con todos los números primos encontrados
+        public MiListaEnlazada ObtenerPrimos()
+        {
+            MiListaEnlazada listaPrimos = new MiListaEnlazada();
+            Nodo actual = _inicio;
+
+            while (actual != null)
+            {
+                if (EsPrimo(actual.Dato))
+                {
+                    listaPrimos.Agregar(actual.Dato);
+                }
+                actual = actual.Siguiente;
+            }
+
+            return listaPrimos;
+        }
+    }
+}
