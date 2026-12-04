@@ -296,5 +296,75 @@ namespace EDD_ListaEnlazada
 
             return listaPrimos;
         }
+
+        // ==========================================
+        // ALGORITMOS DE BÚSQUEDA
+        // ==========================================
+
+        // 1. Búsqueda Secuencial Simple - Devuelve el índice de la primera aparición o -1 si no existe
+        public int BusquedaSecuencial(int valor)
+        {
+            Nodo actual = _inicio;
+            int indice = 0;
+
+            while (actual != null)
+            {
+                if (actual.Dato == valor)
+                {
+                    return indice;
+                }
+                actual = actual.Siguiente;
+                indice++;
+            }
+
+            return -1;
+        }
+
+        // 2. Búsqueda Secuencial Mejorada (para listas ordenadas ascendentemente)
+        // Se detiene anticipadamente si encuentra un valor mayor al buscado
+        public int BusquedaMejorada(int valor)
+        {
+            Nodo actual = _inicio;
+            int indice = 0;
+
+            while (actual != null)
+            {
+                if (actual.Dato == valor)
+                {
+                    return indice;
+                }
+
+                // Como se asume ordenada ascendentemente, si el dato actual supera al buscado, ya no aparecerá
+                if (actual.Dato > valor)
+                {
+                    return -1;
+                }
+
+                actual = actual.Siguiente;
+                indice++;
+            }
+
+            return -1;
+        }
+
+        // 3. Buscar Todos - Devuelve una nueva MiListaEnlazada con todas las posiciones donde aparece el valor
+        public MiListaEnlazada BuscarTodos(int valor)
+        {
+            MiListaEnlazada posiciones = new MiListaEnlazada();
+            Nodo actual = _inicio;
+            int indice = 0;
+
+            while (actual != null)
+            {
+                if (actual.Dato == valor)
+                {
+                    posiciones.Agregar(indice);
+                }
+                actual = actual.Siguiente;
+                indice++;
+            }
+
+            return posiciones;
+        }
     }
 }
