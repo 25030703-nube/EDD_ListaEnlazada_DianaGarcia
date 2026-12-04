@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("EDD_ListaEnlazada_DianaGarcia")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1e222f4ba217cb4f20188a772df3956311523664")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d751124f588f81ecf4298208f35fecef613ff2d8")]
 [assembly: System.Reflection.AssemblyProductAttribute("EDD_ListaEnlazada_DianaGarcia")]
 [assembly: System.Reflection.AssemblyTitleAttribute("EDD_ListaEnlazada_DianaGarcia")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

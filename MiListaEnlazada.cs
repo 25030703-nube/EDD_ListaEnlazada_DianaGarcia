@@ -366,5 +366,125 @@ namespace EDD_ListaEnlazada
 
             return posiciones;
         }
+        // ==========================================
+        // CLONACIÓN Y ALGORITMOS DE ORDENAMIENTO
+        // ==========================================
+
+        // Crea una copia exacta e independiente de la lista actual (O(n))
+        public MiListaEnlazada Clonar()
+        {
+            MiListaEnlazada copia = new MiListaEnlazada();
+            Nodo actual = _inicio;
+
+            while (actual != null)
+            {
+                copia.Agregar(actual.Dato);
+                actual = actual.Siguiente;
+            }
+
+            return copia;
+        }
+
+        // 1. Ordenamiento Burbuja (Bubble Sort) - Intercambio de datos adyacentes
+        public void OrdenarBurbuja()
+        {
+            if (_inicio == null || _inicio.Siguiente == null) return;
+
+            bool huboIntercambio;
+            Nodo limite = null;
+
+            do
+            {
+                huboIntercambio = false;
+                Nodo actual = _inicio;
+
+                while (actual.Siguiente != limite)
+                {
+                    if (actual.Dato > actual.Siguiente.Dato)
+                    {
+                        int temp = actual.Dato;
+                        actual.Dato = actual.Siguiente.Dato;
+                        actual.Siguiente.Dato = temp;
+                        huboIntercambio = true;
+                    }
+                    actual = actual.Siguiente;
+                }
+                limite = actual;
+            } while (huboIntercambio);
+        }
+
+        // 2. Ordenamiento por Selección (Selection Sort)
+        public void OrdenarSeleccion()
+        {
+            if (_inicio == null || _inicio.Siguiente == null) return;
+
+            Nodo actual = _inicio;
+
+            while (actual != null)
+            {
+                Nodo minimo = actual;
+                Nodo rastreador = actual.Siguiente;
+
+                while (rastreador != null)
+                {
+                    if (rastreador.Dato < minimo.Dato)
+                    {
+                        minimo = rastreador;
+                    }
+                    rastreador = rastreador.Siguiente;
+                }
+
+                if (minimo != actual)
+                {
+                    int temp = actual.Dato;
+                    actual.Dato = minimo.Dato;
+                    minimo.Dato = temp;
+                }
+
+                actual = actual.Siguiente;
+            }
+        }
+
+        // 3. Ordenamiento por Inserción (Insertion Sort) - Reconstrucción de enlaces
+        public void OrdenarInsercion()
+        {
+            if (_inicio == null || _inicio.Siguiente == null) return;
+
+            Nodo listaOrdenada = null;
+            Nodo actual = _inicio;
+
+            while (actual != null)
+            {
+                Nodo siguiente = actual.Siguiente;
+
+                if (listaOrdenada == null || listaOrdenada.Dato >= actual.Dato)
+                {
+                    actual.Siguiente = listaOrdenada;
+                    listaOrdenada = actual;
+                }
+                else
+                {
+                    Nodo temp = listaOrdenada;
+                    while (temp.Siguiente != null && temp.Siguiente.Dato < actual.Dato)
+                    {
+                        temp = temp.Siguiente;
+                    }
+                    actual.Siguiente = temp.Siguiente;
+                    temp.Siguiente = actual;
+                }
+
+                actual = siguiente;
+            }
+
+            // Actualizar referencias _inicio y _fin de la lista
+            _inicio = listaOrdenada;
+            Nodo punteroFin = _inicio;
+            while (punteroFin != null && punteroFin.Siguiente != null)
+            {
+                punteroFin = punteroFin.Siguiente;
+            }
+            _fin = punteroFin;
+        }
+
     }
 }
